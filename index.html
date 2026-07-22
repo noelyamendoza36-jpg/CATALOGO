@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariu Store | Catálogo Digital de Cervezas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #120305;
+            --card-bg: #1c0609;
+            --accent-red: #ff334b;
+            --accent-gold: #ffb703;
+            --accent-gold-hover: #ffd13b;
+            --text-main: #ffffff;
+            --text-muted: #ffb3b8;
+            --border-color: #3b0d14;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at top, #2b060c 0%, #120305 70%);
+        }
+
+        header {
+            background: linear-gradient(180deg, #3d0810 0%, var(--bg-color) 100%);
+            border-bottom: 2px solid var(--accent-red);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .brand-badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: #fff;
+            padding: 6px 18px;
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 800;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(255, 51, 75, 0.4);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        h1 span {
+            color: var(--accent-gold);
+            text-shadow: 0 0 20px rgba(255, 183, 3, 0.4);
+        }
+
+        .slogan {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .contact-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-gold);
+            color: #120305;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(255, 183, 3, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .contact-pill:hover {
+            background: var(--accent-gold-hover);
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1rem 3.5rem 1rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(255, 51, 75, 0.25);
+            border-color: var(--accent-red);
+        }
+
+        .product-img-box {
+            height: 480px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .product-desc {
+            font-size: 0.95rem;
+            color: #ffd8dc;
+            margin-bottom: 20px;
+            line-height: 1.5;
+            flex: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+        }
+
+        .product-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(255, 183, 3, 0.2);
+        }
+
+        .order-btn {
+            background-color: var(--accent-red);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 51, 75, 0.3);
+        }
+
+        .order-btn:hover {
+            background-color: #ff1a35;
+            transform: scale(1.04);
+        }
+
+        .qr-section {
+            max-width: 600px;
+            margin: 3.5rem auto 2rem auto;
+            background: var(--card-bg);
+            border: 2px solid var(--accent-gold);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 8px 30px rgba(255, 183, 3, 0.15);
+        }
+
+        .qr-title {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            font-weight: 800;
+        }
+
+        .qr-subtitle {
+            color: #ffd8dc;
+            font-size: 0.98rem;
+            max-width: 450px;
+            line-height: 1.4;
+        }
+
+        .qr-box {
+            background: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 5px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .qr-box img {
+            width: 150px;
+            height: 150px;
+            display: block;
+        }
+
+        footer {
+            background-color: #0b0103;
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 1rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .qr-section { padding: 1.5rem; margin: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-badge">Mariu Store</div>
+        <h1>Catálogo de <span>Cervezas Frías</span></h1>
+        <div class="slogan">🔥 ¡Siempre cerca siempre a tiempo! 🔥</div>
+        <a href="https://wa.me/593979630605?text=Hola%20Mariu%20Store,%20quiero%20hacer%20un%20pedido%20de%20jabas%20o%20cajas" target="_blank" class="contact-pill">
+            💬 ¡Pedir Directo por WhatsApp!
+        </a>
+    </header>
+
+    <div class="container">
+        <div class="product-grid">
+            
+            <!-- 1. Pilsener -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="https://generative-ui.googleusercontent.com/pilsener.png" alt="Pilsener 12 x 550ml">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Pilsener en Jaba</h3>
+                    <p class="product-desc">Cervecería Nacional - La Dorada. 12 botellas de 550ml bien frías para disfrutar al máximo.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$27.00</div>
+                        <a href="https://wa.me/593979630605?text=Hola,%20deseo%20pedir%20la%20Jaba%20de%20Pilsener%20por%20$27" target="_blank" class="order-btn">¡Pedir Ahora!</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Club Verde -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="https://generative-ui.googleusercontent.com/club.png" alt="Club Verde 12 x 330ml">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Club Verde</h3>
+                    <p class="product-desc">Cervecería Nacional - La Clásica. 12 botellas de 330ml de categoría superior.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$28.50</div>
+                        <a href="https://wa.me/593979630605?text=Hola,%20deseo%20pedir%20Club%20Verde%20por%20$28.50" target="_blank" class="order-btn">¡Pedir Ahora!</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Corona Extra -->
+            <div class="product-card">
+                <div class="product-img-box">
+                    <img src="https://generative-ui.googleusercontent.com/corona.png" alt="Corona Extra 24 x 330ml">
+                </div>
+                <div class="product-content">
+                    <h3 class="product-title">Caja de Corona Extra</h3>
+                    <p class="product-desc">Cervecería Modelo - Hecho en México. Caja completa de 24 botellas de 330ml.</p>
+                    <div class="product-footer">
+                        <div class="product-price">$28.00</div>
+                        <a href="https://wa.me/593979630605?text=Hola,%20deseo%20pedir%20la%20Caja%20de%20Corona%20por%20$28" target="_blank" class="order-btn">¡Pedir Ahora!</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="qr-section">
+            <div class="qr-title">📱 ¡Escanea y Haz tu Pedido al Instante!</div>
+            <div class="qr-subtitle">Apunta la cámara de tu celular al código QR para chatear directamente con Mariu Store en WhatsApp.</div>
+            <div class="qr-box">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://wa.me/593979630605?text=Hola%20Mariu%20Store,%20quiero%20hacer%20un%20pedido" alt="Código QR WhatsApp Mariu Store">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>Mariu Store</strong> — Ecuador</p>
+        <p>¡Servicio rápido y directo a domicilio!</p>
+    </footer>
+</body>
+</html>
